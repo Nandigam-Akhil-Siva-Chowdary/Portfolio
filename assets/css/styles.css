@@ -644,6 +644,43 @@ img{
     font-weight: var(--font-semi-bold);
 }
 
+.portfolio__project-art{
+    min-height: 190px;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .5rem;
+    color: #fff;
+    background: radial-gradient(circle at 75% 20%, rgba(255,255,255,.22), transparent 34%), linear-gradient(135deg, #3E0E12, #7B6F71);
+    font-weight: var(--font-bold);
+    letter-spacing: .12em;
+}
+
+.portfolio__project-art i{font-size: 3rem;}
+.portfolio__project-art--swarm{background: radial-gradient(circle at 25% 70%, rgba(255,255,255,.2), transparent 34%), linear-gradient(135deg, #123e3a, #0F6E56);}
+.portfolio__data p{font-size: var(--small-font-size);}
+
+.achievements__grid{grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));}
+.achievement-card{
+    background: #fff;
+    border-radius: .65rem;
+    padding: 1.4rem;
+    box-shadow: 0 4px 14px rgba(62,14,18,.08);
+    border: 1px solid rgba(62,14,18,.06);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.achievement-card:hover{transform: translateY(-6px);box-shadow: 0 12px 24px rgba(62,14,18,.14);}
+.achievement-card__top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--first-color-light);font-size:var(--small-font-size);}
+.achievement-card__top i{font-size:1.6rem;color:#c28a36;}
+.achievement-card h3{color:var(--first-color);font-size:var(--h3-font-size);margin:.8rem 0 .45rem;}
+.achievement-card p{font-size:var(--small-font-size);margin-bottom:.55rem;}
+.achievement-card a{display:inline-flex;align-items:center;gap:.35rem;margin-top:.45rem;color:var(--first-color);font-weight:var(--font-semi-bold);font-size:var(--small-font-size);}
+.achievement-card a:hover{color:var(--first-color-light);}
+
+.motion-ready .motion-reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);}
+.motion-ready .motion-reveal.is-visible{opacity:1;transform:translateY(0);}
+@media (prefers-reduced-motion: reduce){.motion-ready .motion-reveal{opacity:1;transform:none;transition:none}.achievement-card,.portfolio__content{transition:none}}
+
 /* Project detail page */
 .project-page{
     padding-top: 2rem;

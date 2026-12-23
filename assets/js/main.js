@@ -96,6 +96,25 @@ function activePortfolio(){
 }
 linkPortfolio.forEach(l => l.addEventListener('click', activePortfolio))
 
+// Reveal project and achievement cards as they enter the viewport.
+const motionTargets = document.querySelectorAll('.portfolio__content, .achievement-card')
+if (motionTargets.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.body.classList.add('motion-ready')
+    motionTargets.forEach((target, index) => {
+        target.classList.add('motion-reveal')
+        target.style.transitionDelay = `${(index % 4) * 90}ms`
+    })
+    const motionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible')
+                motionObserver.unobserve(entry.target)
+            }
+        })
+    }, { threshold: 0.12 })
+    motionTargets.forEach(target => motionObserver.observe(target))
+}
+
 // GSAP 
 gsap.from('.home__img', {opacity: 0, duration: 2, delay:.5, x:60})
 gsap.from('.home__data', {opacity: 0, duration: 2, delay:.8, y:25})
